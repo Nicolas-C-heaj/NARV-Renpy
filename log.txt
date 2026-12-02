@@ -1,0 +1,44 @@
+2026-11-26 13:15:10 UTC
+macOS-15.7.9-arm64-arm-64bit
+Ren'Py 8.6.0.26111403
+
+Early init took 29 ms
+Loading error handling took 15 ms
+Loading script took 53 ms
+Loading save slot metadata took 15 ms
+Loading persistent took 0 ms
+Running init code took 17 ms
+Loading analysis data took 3 ms
+Analyze and compile ATL took 1 ms
+Reloading save slot metadata took 2 ms
+Dump and make backups took 23 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 17 ms
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 4 ms
+Analyze screens took 0 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 1372 ms
+
+InitializinInitializing gl2primary disprimary display bounds: (0, 0, swap intervswap intervalRequesting Requesting OFullscreen FullscOpening in fullscreen failed: error('Failed creating OpenGL context at version requested')
+Windowed moWindCould not gCould not get pygame screen: error('Failed creating OpenGL context at version requested')
+Requesting OpenGL 3.3 core.
+FullscVendor: 'Apple'
+Renderer: 'Apple M2 Pro'
+Version: '4.1 Metal - 89.4'
+Shading lanShading language versiDisplay InfDisplay Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 4278190080), 'shifts': (16, 8, 0, 24), 'losses': (0, 0, 0, 0), 'current_w': 1512, 'current_h': 982, 'refresh_rate': 120.0, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A'Emitting shaders as GLSL 330.
+Screen sizes: virtual=(1920, 1080) physical=(1512, 916) drawable=(3024, 1832)
+Maximum texture size: 4096x4096
+Screen sizeScreen sizes: virtual=(1920, 1080) physical=(1512, 945) drawable=(3024, 1890)
+Maximum texture size: 4096x4096
+Resize event: <Event(518-WINDOWRESIZED data1=1512, data2=945, mod=0)>
+ores took 0 ms
+Load screen analysis took 9 ms
+Analyze screens took 0 ms
+Running _start took 1 ms
