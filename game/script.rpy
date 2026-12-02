@@ -3,7 +3,7 @@
 # Declare characters used by this game. The color argument colorizes the
 # name of the character.
 
-define e = Character("victeur")
+define e = Character("victor")
 
 default suspicion = 0
 
