@@ -1,39 +1,139 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/scenes/bureau.rpy", line 5, in script
-    menu:
-  File "game/screens.rpy", line 307, in execute_generator
-    screen choice(items):
-  File "game/screens.rpy", line 307, in execute_generator
-    screen choice(items):
-  File "game/screens.rpy", line 310, in execute_generator
-    vbox:
-  File "game/screens.rpy", line 316, in execute_generator
-    for i in items:
-  File "game/screens.rpy", line 318, in execute_generator
-    textbutton i.caption:
-  File "game/screens.rpy", line 318, in keywords
-    textbutton i.caption:
-  File "game/screens.rpy", line 325, in <module>
-    text_hover_color gui.choice_button_text_hover_color
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'StoreModule' object has no attribute 'choice_button_text_hover_color'. Did you mean: 'choice_button_text_idle_color'?
+  File "game/script.rpy", line 45, in script
+    v "Ça va aussi. Tu veux prendre un café ?"
+  File "game/screens.rpy", line 123, in execute_generator
+    screen say(who, what):
+  File "game/screens.rpy", line 123, in execute_generator
+    screen say(who, what):
+  File "game/screens.rpy", line 125, in execute_generator
+    fixed:
+  File "game/screens.rpy", line 135, in execute_generator
+    window:
+  File "game/screens.rpy", line 155, in execute_generator
+    text what:
+  File "game/screens.rpy", line 155, in keywords
+    text what:
+  File "game/screens.rpy", line 161, in <module>
+    color gui.folder_dialogue_color
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'StoreModule' object has no attribute 'folder_dialogue_color'. Did you mean: 'history_dialogue_color'?
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "game/script.rpy", line 45, in script
+    v "Ça va aussi. Tu veux prendre un café ?"
+  File "game/script.rpy", line 45, in script
+    v "Ça va aussi. Tu veux prendre un café ?"
+  File "game/screens.rpy", line 123, in execute_generator
+    screen say(who, what):
+  File "game/screens.rpy", line 123, in execute_generator
+    screen say(who, what):
+  File "game/screens.rpy", line 125, in execute_generator
+    fixed:
+  File "game/screens.rpy", line 135, in execute_generator
+    window:
+  File "game/screens.rpy", line 155, in execute_generator
+    text what:
+  File "game/screens.rpy", line 155, in keywords
+    text what:
+  File "game/screens.rpy", line 161, in <module>
+    color gui.folder_dialogue_color
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'StoreModule' object has no attribute 'folder_dialogue_color'. Did you mean: 'history_dialogue_color'?
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "game/scenes/bureau.rpy", line 5, in script
-    menu:
-  File "renpy/ast.py", line 1885, in execute
-    choice = renpy.exports.menu(choices, self.set, args, kwargs, item_arguments)
-             ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/exports/menuexports.py", line 135, in menu
-    rv = renpy.store.menu(new_items)
-         ~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "renpy/exports/menuexports.py", line 422, in display_menu
-    rv = renpy.ui.interact(mouse="menu", type=type, roll_forward=roll_forward)
-         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/script.rpy", line 45, in script
+    v "Ça va aussi. Tu veux prendre un café ?"
+  File "renpy/ast.py", line 2995, in execute
+    Say.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "renpy/ast.py", line 1022, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/exports/sayexports.py", line 138, in say
+    who(what, *args, **kwargs)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 1594, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 1241, in do_display
+    display_say(who, what, self.do_show, **display_args)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 848, in display_say
+    what_text = renpy.display.screen.get_widget(screen_tag, widget_id, screen_layer)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/screen.py", line 1606, in get_displayable
+    screen.update()
+    ~~~~~~~~~~~~~^^
+  File "renpy/display/screen.py", line 770, in update
+    for _ in self.update_generator(yield_prediction=False):
+             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^ 
+  File "renpy/display/screen.py", line 715, in update_generator
+    children = yield from self.screen.ast.call_generator(_yield_prediction=yield_prediction, **self.scope)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/screens.rpy", line 123, in execute_generator
+    screen say(who, what):
+  File "game/screens.rpy", line 123, in execute_generator
+    screen say(who, what):
+  File "game/screens.rpy", line 125, in execute_generator
+    fixed:
+  File "game/screens.rpy", line 135, in execute_generator
+    window:
+  File "game/screens.rpy", line 155, in execute_generator
+    text what:
+  File "game/screens.rpy", line 155, in keywords
+    text what:
+  File "renpy/python.py", line 1294, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1287, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/screens.rpy", line 161, in <module>
+    color gui.folder_dialogue_color
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'StoreModule' object has no attribute 'folder_dialogue_color'. Did you mean: 'history_dialogue_color'?
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "renpy/bootstrap.py", line 554, in bootstrap
+    renpy.main.main()
+    ~~~~~~~~~~~~~~~^^
+  File "renpy/main.py", line 596, in main
+    run(restart)
+    ~~~^^^^^^^^^
+  File "renpy/main.py", line 132, in run
+    renpy.execution.run_context(True)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "renpy/execution.py", line 1087, in run_context
+    context.run()
+    ~~~~~~~~~~~^^
+  File "game/script.rpy", line 45, in script
+    v "Ça va aussi. Tu veux prendre un café ?"
+  File "game/script.rpy", line 45, in script
+    v "Ça va aussi. Tu veux prendre un café ?"
+  File "renpy/display/error.py", line 135, in report_exception
+    renpy.game.invoke_in_new_context(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        call_exception_screen,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        ignore_action=ignore_action,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "renpy/game.py", line 285, in invoke_in_new_context
+    return callable(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "renpy/display/error.py", line 44, in call_exception_screen
+    return renpy.ui.interact(mouse="screen", type="screen", suppress_overlay=True, suppress_underlay=True)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "renpy/ui.py", line 312, in interact
     rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -74,30 +174,30 @@ Traceback (most recent call last):
   File "renpy/display/screen.py", line 715, in update_generator
     children = yield from self.screen.ast.call_generator(_yield_prediction=yield_prediction, **self.scope)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "game/screens.rpy", line 307, in execute_generator
-    screen choice(items):
-  File "game/screens.rpy", line 307, in execute_generator
-    screen choice(items):
-  File "game/screens.rpy", line 310, in execute_generator
-    vbox:
-  File "game/screens.rpy", line 316, in execute_generator
-    for i in items:
-  File "game/screens.rpy", line 318, in execute_generator
-    textbutton i.caption:
-  File "game/screens.rpy", line 318, in keywords
-    textbutton i.caption:
+  File "game/screens.rpy", line 123, in execute_generator
+    screen say(who, what):
+  File "game/screens.rpy", line 123, in execute_generator
+    screen say(who, what):
+  File "game/screens.rpy", line 125, in execute_generator
+    fixed:
+  File "game/screens.rpy", line 135, in execute_generator
+    window:
+  File "game/screens.rpy", line 155, in execute_generator
+    text what:
+  File "game/screens.rpy", line 155, in keywords
+    text what:
   File "renpy/python.py", line 1294, in py_eval
     return py_eval_bytecode(code, globals, locals)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
   File "renpy/python.py", line 1287, in py_eval_bytecode
     return eval(bytecode, globals, locals)
            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "game/screens.rpy", line 325, in <module>
-    text_hover_color gui.choice_button_text_hover_color
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: 'StoreModule' object has no attribute 'choice_button_text_hover_color'. Did you mean: 'choice_button_text_idle_color'?
+  File "game/screens.rpy", line 161, in <module>
+    color gui.folder_dialogue_color
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'StoreModule' object has no attribute 'folder_dialogue_color'. Did you mean: 'history_dialogue_color'?
 
 macOS-15.7.9-arm64-arm-64bit arm64
 Ren'Py 8.6.0.26111403
 NARV Renpy 1.0
-Wed Nov 25 18:49:26 2026
+Tue Dec  8 16:40:04 2026

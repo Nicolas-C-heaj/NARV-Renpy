@@ -1,5 +1,8 @@
 label couloir:
 
+    scene bg couloir
+    with fade
+
     "You meet Victor in the hallway."
 
     menu:

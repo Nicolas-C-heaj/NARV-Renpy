@@ -1,5 +1,8 @@
 label bureau:
 
+    scene bg bureau
+    with fade
+
     "You meet Victor in the hallway."
 
     menu:

@@ -295,17 +295,17 @@ define gui.textbox_height = 220
 
 ## The placement of the textbox vertically on the screen. 0.0 is the top, 0.5 is
 ## center, and 1.0 is the bottom.
-define gui.textbox_yalign = 1.0
+define gui.textbox_yalign = 0.98
 
 
 ## The placement of the speaking character's name, relative to the textbox.
 ## These can be a whole number of pixels from the left or top, or 0.5 to center.
-define gui.name_xpos = 320
-define gui.name_ypos = -68
+define gui.name_xpos = 360
+define gui.name_ypos = 0.05
 
 ## The horizontal alignment of the character's name. This can be 0.0 for left-
 ## aligned, 0.5 for centered, and 1.0 for right-aligned.
-define gui.name_xalign = 0.0
+define gui.name_xalign = 0.5
 
 ## The width, height, and borders of the box containing the character's name, or
 ## None to automatically size it.
@@ -328,7 +328,7 @@ define gui.dialogue_xpos = 330
 define gui.dialogue_ypos = 65
 
 ## The maximum width of dialogue text, in pixels.
-define gui.dialogue_width = 1500
+define gui.dialogue_width = 1460
 
 ## The horizontal alignment of the dialogue text. This can be 0.0 for left-
 ## aligned, 0.5 for centered, and 1.0 for right-aligned.
@@ -342,17 +342,22 @@ define gui.dialogue_panel_height = 220
 define gui.dialogue_panel_bottom = 40
 define gui.dialogue_panel_padding = 40
 define gui.dialogue_panel_opacity = "F5"
+define gui.dialogue_panel_image = "gui/textbox.png"
 
 # Panel border
 define gui.dialogue_panel_border = 2
 
-# Character name panel
-define gui.name_panel_height = 48
-define gui.name_panel_gap = 8
-define gui.name_panel_padding = 15
-define gui.name_accent_width = 3
-define gui.name_accent_height = 28
-define gui.name_accent_spacing = 8
+# Folder Name
+define gui.folder_name_xpos = 40
+define gui.folder_name_ypos = 15
+define gui.folder_name_size = 24
+define gui.folder_name_color = "#181818"
+
+# Folder Dialogue
+define gui.folder_dialogue_xpos = 40
+define gui.folder_dialogue_ypos = 78
+define gui.folder_dialogue_right_padding = 40
+define gui.folder_dialogue_color = "#181818"
 
 
 ## Buttons #####################################################################
@@ -469,16 +474,21 @@ define gui.system_menu_accent = gui.accent_color
 ##
 ## Choice buttons are used in the in-game menus.
 
-define gui.choice_button_width = 1000
-define gui.choice_button_height = None
+define gui.choice_button_width = 532
+define gui.choice_button_height = 147
 define gui.choice_button_tile = False
-define gui.choice_button_borders = Borders(20, 12, 20, 12)
+define gui.choice_button_borders = Borders(30, 8, 30, 8)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = 28
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = "#E8F3F4"
+define gui.choice_button_text_yalign = 0.5
+define gui.choice_button_text_idle_color = "#181818"
 define gui.choice_button_text_hover_color = gui.text_primary
-define gui.choice_button_text_insensitive_color = "#52696D"
+define gui.choice_button_text_insensitive_color = "#7070707f"
+
+# Choice Button Images
+define gui.choice_idle_image = "gui/button/choice_idle_background.png"
+define gui.choice_hover_image = "gui/button/choice_hover_background.png"
 
 
 ## File Slot Buttons ###########################################################
@@ -777,7 +787,7 @@ init python:
         gui.label_text_size = 51
 
         ## Adjust the location of the textbox.
-        gui.textbox_height = 360
+        gui.textbox_height = 278
         gui.name_xpos = 120
         gui.dialogue_xpos = 135
         gui.dialogue_width = 1650

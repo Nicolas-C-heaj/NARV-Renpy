@@ -18,21 +18,33 @@ label start:
 
     scene bg room
 
-    # This shows a character sprite. A placeholder is used, but you can
-    # replace it by adding a file named "eileen happy.png" to the images
-    # directory.
+    # Scene 01
 
     show screen suspicion_bar
 
-    show eileen happy
+    scene couloir
 
-    # These display lines of dialogue.
+    # Viktor speaks
 
-    e "The story begins."
+    show victor at char_right, char_zoom, focus_zoom, normal_light
 
-    e "Once you add a story, pictures, and music, you can release it to the world!"
+    v "Salut boss ! Comment ça va ?"
 
-    # This ends the game.
+    # Boss speaks
+
+    show victor at char_right, char_zoom, unfocus_zoom, darkened
+    show boss at char_left, char_zoom, focus_zoom, normal_light
+
+    b "Salut Victor ! Ça va bien, merci. Et toi ?"
+
+    # Viktor speaks
+
+    show boss at char_left, char_zoom, unfocus_zoom, darkened
+    show victor at char_right, char_zoom, focus_zoom, normal_light
+
+    v "Ça va aussi. Tu veux prendre un café ?"
+
+    show boss at char_left, char_zoom, unfocus_zoom, normal_light
 
     jump couloir
 

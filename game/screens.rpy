@@ -119,6 +119,7 @@ style frame:
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
 
+
 screen say(who, what):
 
     fixed:
@@ -130,87 +131,65 @@ screen say(who, what):
         xsize gui.dialogue_panel_width
         ysize gui.dialogue_panel_height
 
-        # Dialogue box
+        # Folder background
         window:
 
             id "window"
 
-            xysize (gui.dialogue_panel_width, gui.dialogue_panel_height)
+            xysize (
+                gui.dialogue_panel_width,
+                gui.dialogue_panel_height
+            )
 
-            background Solid(gui.line_mid)
+            background Transform(
+                "gui/textbox.png",
+                xysize=(
+                    gui.dialogue_panel_width,
+                    gui.dialogue_panel_height
+                )
+            )
 
-            padding (gui.dialogue_panel_border, gui.dialogue_panel_border)
+            padding (0, 0)
 
-            frame:
+            # Dialogue text
+            text what:
 
-                xfill True
-                yfill True
+                id "what"
 
-                background Solid(
-                    gui.bg_main + gui.dialogue_panel_opacity
+                font gui.text_font
+                size gui.text_size
+                color gui.folder_dialogue_color
+
+                xpos gui.folder_dialogue_xpos
+                ypos gui.folder_dialogue_ypos
+
+                xmaximum (
+                    gui.dialogue_panel_width
+                    - gui.folder_dialogue_xpos
+                    - gui.folder_dialogue_right_padding
                 )
 
-                padding (gui.dialogue_panel_padding, 24)
+                xanchor 0.0
+                yanchor 0.0
 
-                text what:
-
-                    id "what"
-
-                    font gui.text_font
-                    size gui.text_size
-                    color gui.text_color
-
-                    xalign 0.0
-                    yalign 0.0
-
-        # Character name
+                # Character name
         if who is not None:
 
-            frame:
+            text who:
 
-                id "namebox"
+                id "who"
 
-                xpos 0
+                font gui.name_text_font
+                size gui.folder_name_size
+                color gui.folder_name_color
+
+                bold True
+
+                xpos gui.folder_name_xpos
+                ypos gui.folder_name_ypos
+
                 xanchor 0.0
-
-                ypos -gui.name_panel_gap
-                yanchor 1.0
-
-                ysize gui.name_panel_height
-
-                background Solid(gui.line_mid)
-                padding (gui.dialogue_panel_border, gui.dialogue_panel_border)
-
-                frame:
-
-                    yfill True
-
-                    background Solid(gui.bg_panel)
-                    padding (gui.name_panel_padding, 0)
-
-                    hbox:
-
-                        spacing gui.name_accent_spacing
-                        yalign 0.5
-
-                        # Green accent
-                        add Solid(gui.accent_color):
-
-                            xsize gui.name_accent_width
-                            ysize gui.name_accent_height
-                            yalign 0.5
-
-                        # Character name
-                        text who:
-
-                            id "who"
-
-                            font gui.name_text_font
-                            size gui.name_text_size
-                            color gui.accent_color
-
-                            bold True
-                            yalign 0.5
+                yanchor 0.0
 
     if not renpy.variant("small"):
         add SideImage() xalign 0.0 yalign 1.0
@@ -304,28 +283,47 @@ style input:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 
+
 screen choice(items):
     style_prefix "choice"
 
     vbox:
         xalign 0.5
         yalign 1.0
-        yoffset -150
+        yoffset -450
         spacing gui.choice_spacing
 
         for i in items:
 
             textbutton i.caption:
+
                 action i.action
+
                 xsize gui.choice_button_width
-                yminimum 65
-                background Solid(gui.bg_panel + "DD")
-                hover_background Solid(gui.accent_hover + "DD")
+                ysize gui.choice_button_height
+
+                background Transform(
+                    gui.choice_idle_image,
+                    xysize=(
+                        gui.choice_button_width,
+                        gui.choice_button_height
+                    )
+                )
+
+                hover_background Transform(
+                    gui.choice_hover_image,
+                    xysize=(
+                        gui.choice_button_width,
+                        gui.choice_button_height
+                    )
+                )
+
                 text_color gui.choice_button_text_idle_color
                 text_hover_color gui.choice_button_text_hover_color
                 text_size gui.choice_button_text_size
                 text_xalign gui.choice_button_text_xalign
                 text_yalign 0.5
+
 
 
 style choice_vbox is vbox
