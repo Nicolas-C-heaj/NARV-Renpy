@@ -8,9 +8,19 @@ define m = Character("Maria")
 
 
 ################################################################################
-## Character Images
+## Viktor
 ################################################################################
 
-image victor = "images/characters/viktor.png"
-image boss = "images/characters/boss.png"
-image maria = "images/characters/maria.png"
+image viktor neutral = "images/characters/viktor/neutral.png"
+
+################################################################################
+## Boss
+################################################################################
+
+image boss malicious = "images/characters/boss/malicious.png"
+
+################################################################################
+## Maria
+################################################################################
+
+image maria neutral = "images/characters/maria/neutral.png"
